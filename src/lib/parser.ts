@@ -294,8 +294,9 @@ export function analyzeProjectRequest(rawInput: string): BriefAnalysis {
 
   // 6. Budget (supports ranges like "$400–$500" or "$400-$500")
   const budgetMatch = text.match(
-    /(\$|₹|rs\.?|inr|usd)\s*[\d,]+k?(?:\s*[–-]\s*(\$|₹|rs\.?|inr|usd)?\s*[\d,]+k?)?|\b\d+k\s*(budget|rupees|dollars)?\b/i
-  );
+  /(\$|₹|rs\.?|inr|usd)\s*[\d,]+k?(?:\s*[–-]\s*(\$|₹|rs\.?|inr|usd)?\s*[\d,]+k?)?|\b\d+k(?:\s*[–-]\s*\d+k)?\s*(budget|rupees|dollars)?\b/i
+);
+
   if (budgetMatch && budgetMatch.index !== undefined) {
     requirements.push({
       id: 'budget-confirmed',
