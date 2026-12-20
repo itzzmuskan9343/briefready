@@ -9,37 +9,40 @@ import {
 const VAGUE_TERM_RULES: {
   pattern: RegExp;
   term: string;
-  risk: string;
+  getRisk: (matched: string) => string;
   question: string;
 }[] = [
   {
     pattern: /\b(modern|sleek|trendy|fresh|cool)\b/i,
     term: 'modern / sleek',
-    risk: 'Subjective visual style — client and builder may imagine completely different designs.',
+    getRisk: (matched) =>
+      `"${matched}" is a subjective visual style — client and builder may imagine completely different designs.`,
     question: 'Do you have 2–3 reference websites or brand guidelines showing the style you like?',
   },
   {
     pattern: /\b(simple|minimal|basic|clean|easy)\b/i,
     term: 'simple / basic',
-    risk: 'Unclear scope — "simple" could mean 1 static page or a full multi-page CMS site.',
+    getRisk: (matched) =>
+      `Unclear scope — "${matched}" could mean 1 static page or a full multi-page CMS site.`,
     question: 'Exactly which pages and core actions must be included in this first version?',
   },
   {
     pattern: /\b(quickly|asap|urgent|soon|fast|immediately|at the earliest)\b/i,
     term: 'quickly / ASAP',
-    risk: 'No concrete launch date or milestone schedule defined.',
+    getRisk: () => 'No concrete launch date or milestone schedule defined.',
     question: 'What is your exact target launch date, and are there any hard deadlines?',
   },
   {
     pattern: /\b(affordable|cheap|reasonable|low budget|budget-friendly)\b/i,
     term: 'affordable / low budget',
-    risk: 'No clear budget range to align scope and technology choices.',
+    getRisk: () => 'No clear budget range to align scope and technology choices.',
     question: 'What is your estimated budget range for this project?',
   },
   {
     pattern: /\b(professional|high-quality|best|world-class)\b/i,
     term: 'professional / high-quality',
-    risk: 'Vague definition of done — no measurable acceptance criteria.',
+    getRisk: (matched) =>
+      `Vague definition of done — "${matched}" has no measurable acceptance criteria.`,
     question: 'What specific criteria will define this project as complete and ready for sign-off?',
   },
 ];
@@ -72,17 +75,21 @@ export function analyzeProjectRequest(rawInput: string): BriefAnalysis {
       vagueTerms.push({
         term: match[0],
         quote: exactQuote,
-        risk: rule.risk,
+        risk: rule.getRisk(match[0]),
         question: rule.question,
       });
     }
   }
 
-  // 2. Deliverables & Pages (fixed to also match hyphenated counts like "5-page")
+  // 2. Deliverables & Pages (supports hyphenated counts like "5-page" or "3-page")
   const pageMatch = text.match(/\b(\d+)[\s-]*(pages?|screens?|sections?)\b/i);
   const projectTypeMatch = text.match(/\b(website|web app|app|landing page|portfolio|dashboard|store|e-?commerce|portal)\b/i);
 
   if (pageMatch && pageMatch.index !== undefined) {
+    const deliverableLabel = projectTypeMatch
+      ? `${pageMatch[0]} ${projectTypeMatch[0]}`
+      : pageMatch[0];
+
     requirements.push({
       id: 'del-pages',
       category: 'Deliverable',
@@ -93,7 +100,7 @@ export function analyzeProjectRequest(rawInput: string): BriefAnalysis {
     });
     checklist.push({
       id: 'chk-pages',
-      label: `Design & build ${pageMatch[0]}`,
+      label: `Design & build ${deliverableLabel}`,
       status: 'confirmed',
       checked: false,
     });
@@ -250,7 +257,9 @@ export function analyzeProjectRequest(rawInput: string): BriefAnalysis {
   }
 
   // 5. Content & Assets Responsibility
-  const contentMatch = text.match(/\b(i will provide|we will provide|content ready|logo ready|assets ready|write copy|need content|copywriting)\b/i);
+  const contentMatch = text.match(
+    /\b(i will provide|we will provide|we'll provide|provided by us|will be provided|we have (the )?content|content ready|logo ready|assets ready|write copy|need content|copywriting)\b/i
+  );
   if (contentMatch && contentMatch.index !== undefined) {
     requirements.push({
       id: 'content-info',
@@ -283,8 +292,10 @@ export function analyzeProjectRequest(rawInput: string): BriefAnalysis {
     });
   }
 
-  // 6. Budget
-  const budgetMatch = text.match(/(\$|₹|rs\.?|inr|usd)\s*[\d,]+k?|\b\d+k\s*(budget|rupees|dollars)?\b/i);
+  // 6. Budget (supports ranges like "$400–$500" or "$400-$500")
+  const budgetMatch = text.match(
+    /(\$|₹|rs\.?|inr|usd)\s*[\d,]+k?(?:\s*[–-]\s*(\$|₹|rs\.?|inr|usd)?\s*[\d,]+k?)?|\b\d+k\s*(budget|rupees|dollars)?\b/i
+  );
   if (budgetMatch && budgetMatch.index !== undefined) {
     requirements.push({
       id: 'budget-confirmed',
