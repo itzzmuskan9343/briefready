@@ -150,7 +150,7 @@ export function analyzeProjectRequest(rawInput: string): BriefAnalysis {
   }
 
   // 3. Features
-  const featureMatch = text.match(/\b(contact form|login|signup|payment|checkout|blog|admin panel|search|booking|whatsapp|gallery|analytics|chat)\b/gi);
+  const featureMatch = text.match(/\b(contact form|login|signup|payment|checkout|cart|shopping cart|wishlist|filters|inventory|order tracking|blog|admin panel|search|booking|whatsapp|gallery|analytics|chat)\b/gi);
   if (featureMatch && featureMatch.length > 0) {
     const uniqueFeatures = Array.from(new Set(featureMatch.map((f) => f.toLowerCase())));
     requirements.push({
@@ -193,7 +193,7 @@ export function analyzeProjectRequest(rawInput: string): BriefAnalysis {
   }
 
   // 4. Timeline / Deadline
-  const dateMatch = text.match(/\b(\d{1,2}\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|\d+\s*(days?|weeks?|months?)|by\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|next\s+week))\b/i);
+  const dateMatch = text.match(/\b(\d{1,2}\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|\d+\s*(days?|weeks?|months?)|(by\s+)?(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|next\s+week))\b/i);
   const vagueTimeMatch = text.match(/\b(quickly|asap|urgent|soon|fast)\b/i);
 
   if (dateMatch && dateMatch.index !== undefined) {
