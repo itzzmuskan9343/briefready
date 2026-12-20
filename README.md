@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BriefReady
 
-## Getting Started
+Turn messy client messages into clear, quote-backed project briefs.
 
-First, run the development server:
+**Live Demo:** https://briefready-3qtg.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Split-Screen Analysis UI:** Paste a raw client request on the left and view structured requirements side-by-side on the right.
+- **Requirement Breakdown:** Categorizes deliverables, features, timelines, content ownership, budget, and definition of done into **Confirmed**, **Unclear**, or **Missing** — each backed by exact quotes from the client message.
+- **Vague Term Detection:** Flags subjective or ambiguous words (e.g., *"modern"*, *"simple"*, *"quickly"*, *"ASAP"*, *"affordable"*, *"professional"*) along with the scope risk and a follow-up question.
+- **Deliverables Checklist:** Auto-generated, interactive checklist distinguishing confirmed items from *To be confirmed* tasks.
+- **Client Questions & Editable Brief:** Generates prioritized clarification questions and a draft project brief with one-click copy buttons.
+- **Sample Prompts:** Built-in examples (*Vague Website*, *Partial Scope (Mixed)*, *E-commerce ASAP*) for quick testing.
+- **Client-Side & Login-Free:** Runs entirely in the browser with `localStorage` persistence — no login or backend database required.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **Deployment:** Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Getting Started Locally
 
-## Deploy on Vercel
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/itzzmuskan9343/briefready.git
+   cd briefready
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
